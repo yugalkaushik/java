@@ -6,15 +6,18 @@ class Solution {
         }
         int[] result = new int[nums1.length];
         Arrays.fill(result,-1);
-        for(int i=0;i<nums2.length;i++){
-            if(!map.containsKey(nums2[i])) continue;
-            int index = map.get(nums2[i]);
-            for(int j=i+1;j<nums2.length;j++){
-                if(nums2[j] > nums2[i]){
-                    result[index] = nums2[j];
-                    break;
+        Deque<Integer> stack = new ArrayDeque<>();
+        for(int i=nums2.length-1;i>=0;i--){
+            while(!stack.isEmpty() && stack.peek() <= nums2[i]){
+                stack.pop();
+            }
+            if(map.containsKey(nums2[i])){
+                int index = map.get(nums2[i]);
+                if(!stack.isEmpty()){
+                    result[index] = stack.peek();
                 }
             }
+            stack.push(nums2[i]);
         }
         return result;
     }
