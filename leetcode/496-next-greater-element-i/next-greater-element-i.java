@@ -8,14 +8,11 @@ class Solution {
         Arrays.fill(result,-1);
         Deque<Integer> stack = new ArrayDeque<>();
         for(int i=nums2.length-1;i>=0;i--){
-            while(!stack.isEmpty() && stack.peek() <= nums2[i]){
+            while(!stack.isEmpty() && nums2[i] > stack.peek()){
                 stack.pop();
             }
-            if(map.containsKey(nums2[i])){
-                int index = map.get(nums2[i]);
-                if(!stack.isEmpty()){
-                    result[index] = stack.peek();
-                }
+            if(map.containsKey(nums2[i]) && !stack.isEmpty() && stack.peek() > nums2[i]){
+                result[map.get(nums2[i])] = stack.peek();
             }
             stack.push(nums2[i]);
         }
