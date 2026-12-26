@@ -10,34 +10,29 @@
  */
 class Solution {
     public ListNode reverseBetween(ListNode head, int left, int right) {
-        Deque<ListNode> stack = new ArrayDeque<>();
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
         ListNode curr = head;
-        ListNode prev = null;
-        ListNode next = null;
         int count = 1;
-        while (count < left) {
+        ListNode prev = dummy;
+        while(count<left){
             prev = curr;
             curr = curr.next;
             count++;
         }
-        while (count <= right) {
+        Deque<ListNode> stack = new ArrayDeque<>();
+        while(count <= right){
             stack.push(curr);
             curr = curr.next;
             count++;
         }
-        next = curr;
-        ListNode newHead = stack.pop();
-        if (prev == null) {
-            head = newHead;
-        } else {
-            prev.next = newHead;
+        ListNode next = curr;
+        curr = prev;
+        while(!stack.isEmpty()){
+            curr.next = stack.pop();
+            curr = curr.next;
         }
-        ListNode tail = newHead;
-        while (!stack.isEmpty()) {
-            tail.next = stack.pop();
-            tail = tail.next;
-        }
-        tail.next = next;
-        return head;
+        curr.next = next;
+        return dummy.next;
     }
 }
