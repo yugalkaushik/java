@@ -16,22 +16,28 @@ class Solution {
             count++;
             curr = curr.next;
         }
-        Deque<ListNode> stack = new ArrayDeque<>();
-        int c = 0;
-        curr = head;
-        while(c<count/2){
-            stack.push(curr);
-            curr = curr.next;
-            c++;
+        ListNode center = head;
+        for(int i=0;i<count/2;i++){
+            center = center.next;
+            if(count%2==1 && i == (count/2)-1){
+                center = center.next;
+            }
         }
-        if(count % 2 != 0) {
-            curr = curr.next;
-        }
+        ListNode prev = null;
+        curr = center;
         while(curr != null){
-            ListNode a = stack.pop();
-            if(curr.val != a.val){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        center = prev;
+        curr = head;
+        while(center != null){
+            if(center.val != curr.val){
                 return false;
             }
+            center = center.next;
             curr = curr.next;
         }
         return true;
