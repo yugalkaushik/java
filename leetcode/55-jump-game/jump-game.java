@@ -1,0 +1,17 @@
+class Solution {
+    public boolean canJump(int[] nums) {
+        boolean reach = false;
+        int n = nums.length;
+        if(n == 1) return true;
+        int index = n - 1;
+        for(int i=n-2;i>=0;i--){
+            if((index - i) <= nums[i]){
+                index = i;
+                reach = true;
+            } else{
+                reach = false;
+            }
+        }
+        return reach;
+    }
+}
